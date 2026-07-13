@@ -5,6 +5,7 @@ from discord import app_commands
 from discord.ext import commands
 import dotenv
 from dotenv import load_dotenv
+from pathlib import Path
 load_dotenv()
 
 # ====== EDIT THESE ======
