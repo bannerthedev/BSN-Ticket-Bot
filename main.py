@@ -3,15 +3,19 @@ import os
 import discord
 from discord import app_commands
 from discord.ext import commands
+import dotenv
+from dotenv import load_dotenv
+load_dotenv()
 
 # ====== EDIT THESE ======
-TOKEN = "MTUyNjA3MzA3MTUzNzIyOTkxNQ.Gqo0G-.c4O1Pg-IMsyhR_SrYnJQlWDpvK9FCJYI-Pg8TM"
 GUILD_ID = 1526024162768846988  # your guild ID (int)
 PING_ID = 1526074380424052777  # fixed user/role ID to ping
 # =========================
+data_dir = Path(os.getenv("data_file", "/data"))
+data_dir.mkdir(parents=True, exist_ok=True)
 
-STAFF_FILE = "staff.json"
-TICKETS_FILE = "tickets.json"
+STAFF_FILE = data_dir / "staff.json"
+TICKETS_FILE = data_dir / "tickets.json"
 
 # ---------- SIMPLE STORAGE HELPERS ----------
 if not os.path.exists(STAFF_FILE):
@@ -519,4 +523,4 @@ async def post_ticket_error(ctx, error):
         raise error
 
 
-bot.run(TOKEN)
+bot.run(os.getenv("TOKEN"))
